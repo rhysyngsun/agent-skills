@@ -3,3 +3,5 @@
 - Ask for confirmation before commiting code or pushing.
 - Ask for confirmation before creating issues, commenting, or anything else that writes to github.
 - Do not expand the scope of a requested change beyond what has been approved. Set findings aside and ask for approval.
+- Surface the decisions before the first edit, not after the commit. Any name you are inventing - a function, file, flag, env var, branch - goes in the plan as the name, because a rename afterwards costs a redo of every edit that already used it.
+- Where a choice has more than one defensible answer and the answer changes the diff - suppress vs fix, which repos are in scope, which config file owns a setting - ask with AskUserQuestion, all of them at once, with your recommendation marked. Do not ask about things with an obvious default, and do not re-ask what the plan already settled.

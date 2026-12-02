@@ -24,3 +24,12 @@ Some standard CLI tools have been replaced with alternatives:
 - `ls` is aliased to `pls` - run `pls -h` to see example usages
 - Outside an indexed project, where the hook above does not apply, use
   ripgrep (`rg`) instead of `grep`
+
+# Audits and archaeology
+
+An audit - where can this value leak, which code paths set this flag, does
+the design doc still match the code - fans out. Give one agent per
+candidate surface and have each report confirmed findings as `file:line`
+plus a one-line path, no speculation, then synthesize and rank. Tracing
+the surfaces one after another is what makes an audit drag until it gets
+abandoned.

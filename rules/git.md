@@ -5,7 +5,10 @@
   (what you would destroy) and the reverse (what you would add). If the
   first is non-empty, stop and ask.
 - Force-push only with `--force-with-lease`. A plain `--force`/`-f` is
-  blocked by a hook, as is a lease push where the remote has moved.
+  blocked by a hook. A lease push is checked against the real remote tip:
+  it goes through when your reflog or a patch-equivalent copy shows you
+  have accounted for that tip, is blocked when the tip is not even in
+  your object store, and otherwise asks before overwriting it.
 - Snapshot what you are about to move before any rebase or force-push:
   `git rev-parse <branch>` for each branch in the stack. Recovery is then
   one `git reset --hard <sha>` instead of a reconstruction.

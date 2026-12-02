@@ -26,8 +26,9 @@ of them at session start, so they stay short and say only what is checkable.
 | [`guardrails`](rules/guardrails.md) | When to stop and ask: direction changes, credentials, writes to GitHub, scope creep |
 | [`k8s`](rules/k8s.md) | Always naming the kubectl context explicitly |
 | [`shell`](rules/shell.md) | `set -euo pipefail`, no hardcoded `/tmp`, dry-run before destructive scripts |
+| [`skills`](rules/skills.md) | Running a skill as written: its order, its confirmation gates, its entry point |
 | [`style`](rules/style.md) | Reply length, no praise openers, prose that ships without narrating its own edits |
-| [`tools`](rules/tools.md) | Routing code search through lean-ctx instead of grep/glob |
+| [`tools`](rules/tools.md) | Routing code search through lean-ctx instead of grep/glob; fanning out an audit |
 
 ## Development
 
