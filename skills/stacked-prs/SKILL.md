@@ -190,8 +190,8 @@ either way. Report the final state: branch, PR number, base, CI status.
 `claude-force-push-guard` only inspects `git push` command lines. It never
 sees `gh stack push`, `gh stack sync` or `gh stack submit`, every one of
 which force-pushes with `--force-with-lease --atomic`. The lease alone does
-not cover a stale remote-tracking ref, which is the case the guard exists
-for.
+not cover a remote-tracking ref that something updated behind your back,
+which is the case the guard exists for.
 
 So before any `gh stack` push, do the guard's job by hand:
 
@@ -199,9 +199,10 @@ So before any `gh stack` push, do the guard's job by hand:
     git log --oneline <branch>..origin/<branch>    # per branch; empty means safe
 
 If any of those is non-empty, stop and ask - the push would discard those
-commits. A plain `git push --force` is still blocked by the hook, and so is
-a lease push where the remote has moved since your last fetch; if the guard
-fires, fetch and read the remote commits before doing anything else.
+commits. A plain `git push --force` is still blocked by the hook; a lease
+push where the remote tip is not in your object store is blocked too, and
+one where nothing shows you have accounted for that tip asks first. If the
+guard fires, fetch and read the remote commits before doing anything else.
 
 ## Recovery
 
